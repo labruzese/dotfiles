@@ -180,6 +180,11 @@ hl.monitor({
 })
 
 -- Window rules
+hl.window_rule({
+    match	= { class = "org.pwmt.zathura"},
+    opaque 	= true,
+})
+
 local game_classes = "(RocketLeague|rocketleague|steam_app_.*|lutris-.*|heroic-.*|.*\\.exe)"
 
 hl.window_rule({
