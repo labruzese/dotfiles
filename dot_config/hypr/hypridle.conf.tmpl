@@ -1,0 +1,7 @@
+{{ if eq .machine "desktop" }}
+listener {
+    timeout = 300
+    on-timeout = hyprctl dispatch dpms off
+    on-resume = hyprctl dispatch dpms on
+}
+{{- end }}

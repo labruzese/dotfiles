@@ -70,6 +70,10 @@ hl.on("hyprland.start", function ()
 
     hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP")
     hl.exec_cmd("systemctl --user start graphical-session.target")
+
+{{ if eq .machine "desktop" }}
+    hl.exec_cmd("hypridle")
+{{- end }}
 end)
 
 
