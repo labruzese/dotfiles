@@ -4,21 +4,24 @@ if ! killall wofi 2>/dev/null; then
   :
 fi
 
-options="Sleep\nReboot\nShutdown\nLogout"
+options="screen-off\nlogout\nsleep\nreboot\nshutdown"
 
 selected=$(echo -e "$options" | wofi --dmenu)
 
 case $selected in
-    "Sleep")
+    "sleep")
         systemctl suspend
         ;;
-    "Reboot")
+    "reboot")
         systemctl reboot
         ;;
-    "Shutdown")
+    "shutdown")
         systemctl poweroff
         ;;
-    "Logout")
+    "logout")
 	hyprshutdown -t 'Shutting down Hyprland session'
         ;;
+    "screen-off")
+	sleep 1 && hyprctl dispatch 'hl.dsp.dpms({ action = "disable" })'
+	;;
 esac
