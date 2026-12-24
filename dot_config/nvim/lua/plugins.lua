@@ -23,13 +23,15 @@ vim.pack.add({
 	{ src = gh('ThePrimeagen/harpoon'), version = 'harpoon2' },
 	gh('nvim-telescope/telescope.nvim'),
 	gh('nvim-telescope/telescope-fzf-native.nvim'),
-	gh('Julian/lean.nvim')
+	gh('Julian/lean.nvim'),
+	gh('labruzese/chezmoi-lsp-lsp'),
 }, { load = true })
 
 vim.cmd('colorscheme gruvbox')
 
 require('nvim-autopairs').setup()
 require('oil').setup()
+require('chezmoi_lsp').setup({ servers = { 'bashls', 'lua_ls' }, highlight = true })
 
 -- harpoon
 local hpn = require('harpoon')
