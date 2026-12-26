@@ -85,6 +85,29 @@ local function is_library(fname)
   end
 end
 
+local function toggle_clippy()
+  for _, client in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
+    -- lspconfig uses "rust_analyzer", rustaceanvim uses "rust-analyzer"
+    if client.name == "rust_analyzer" or client.name == "rust-analyzer" then
+      local ra = (client.settings["rust-analyzer"] or {}) --[[@as table<string, any>]]
+      ra.check = ra.check or {}
+      ra.check.command = ra.check.command == "clippy" and "check" or "clippy"
+      client.settings["rust-analyzer"] = ra
+
+      client:notify("workspace/didChangeConfiguration", { settings = client.settings })
+      vim.notify("rust-analyzer: cargo " .. ra.check.command)
+    end
+  end
+end
+
+vim.keymap.set("n", "<leader>tc", toggle_clippy, { desc = "Toggle clippy" })
+
+vim.api.nvim_create_user_command("RustClippyToggle", function()
+  toggle_clippy()
+  -- give rust-analyzer a moment to pick up the new setting
+  vim.defer_fn(function() vim.cmd("silent write") end, 200)
+end, { desc = "Toggle clippy in rust-analyzer" })
+
 ---@type vim.lsp.Config
 return {
   cmd = { 'rust-analyzer' },
@@ -199,3 +222,4 @@ return {
     end, { desc = 'Reload current cargo workspace' })
   end,
 }
+
